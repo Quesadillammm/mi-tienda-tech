@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-4">
+    
+    <!-- ================================================================= -->
+    <!-- CABECERA DE LA VISTA DE PEDIDOS (ADMIN)                           -->
+    <!-- Muestra el título, descripción y el botón de retorno al dashboard.-->
+    <!-- ================================================================= -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <div class="bg-primary-subtle text-primary p-2 rounded-3">
+                    <i class="bi bi-receipt fs-5" aria-hidden="true"></i>
+                </div>
+                <h1 class="h2 fw-bold text-dark mb-0">Pedidos</h1>
+            </div>
+            <p class="text-muted mb-0">Revisa los envíos y actualiza su estado.</p>
+        </div>
+        <div>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-primary rounded-pill px-3">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Volver al dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- PÍLDORAS DE FILTRO POR ESTADO                                     -->
+    <!-- Permite filtrar rápidamente los pedidos según su estado actual.   -->
+    <!-- ================================================================= -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="?estado=todos" class="btn {% if estado_filtro == 'todos' %}btn-primary text-white{% else %}btn-light border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Todos <span class="badge {% if estado_filtro == 'todos' %}bg-white text-primary{% else %}bg-secondary-subtle text-dark{% endif %} ms-1">{{ conteo_todos }}</span>
+        </a>
+        <a href="?estado=Pendiente" class="btn {% if estado_filtro == 'pendiente' %}btn-primary text-white{% else %}btn-light border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Pendientes <span class="badge {% if estado_filtro == 'pendiente' %}bg-white text-primary{% else %}bg-secondary-subtle text-dark{% endif %} ms-1">{{ conteo_pendientes }}</span>
+        </a>
+        <a href="?estado=Enviado" class="btn {% if estado_filtro == 'enviado' %}btn-primary text-white{% else %}btn-light border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Enviados <span class="badge {% if estado_filtro == 'enviado' %}bg-white text-primary{% else %}bg-secondary-subtle text-dark{% endif %} ms-1">{{ conteo_enviados }}</span>
+        </a>
+        <a href="?estado=Entregado" class="btn {% if estado_filtro == 'entregado' %}btn-primary text-white{% else %}btn-light border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Entregados <span class="badge {% if estado_filtro == 'entregado' %}bg-white text-primary{% else %}bg-secondary-subtle text-dark{% endif %} ms-1">{{ conteo_entregados }}</span>
+        </a>
+        <a href="?estado=Cancelado" class="btn {% if estado_filtro == 'cancelado' %}btn-primary text-white{% else %}btn-light border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Cancelados <span class="badge {% if estado_filtro == 'cancelado' %}bg-white text-primary{% else %}bg-secondary-subtle text-dark{% endif %} ms-1">{{ conteo_cancelados }}</span>
+        </a>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- LISTA / TARJETAS DE PEDIDOS                                       -->
+    <!-- Itera y renderiza cada pedido con su respectiva información.      -->
+    <!-- ================================================================= -->
+    <div class="d-flex flex-column gap-3">
+        {% for pedido in pedidos %}
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+              
+            <!-- Cabecera del Pedido: Usuario y Estado -->
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Avatar con la inicial -->
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5" style="width: 45px; height: 45px; min-width: 45px;">
+                        {{ pedido.usuario_nombre|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <h2 class="h6 fw-bold text-dark mb-0">{{ pedido.usuario_nombre }}</h2>
+                        <small class="text-muted">Pedido #{{ pedido.codigo }} • {{ pedido.fecha }}</small>
+                    </div>
+                </div>
+                <!-- Estado actual -->
+                <div>
+                    {% if pedido.estado == 'Enviado' %}
+                        <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold">
+                            <i class="bi bi-truck me-1" aria-hidden="true"></i> Enviado
+                        </span>
+                    {% elif pedido.estado == 'Pendiente' %}
+                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-2 fw-semibold">
+                            <i class="bi bi-clock me-1" aria-hidden="true"></i> Pendiente
+                        </span>
+                    {% else %}
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 fw-semibold">
+                            {{ pedido.estado }}
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Detalle de Productos del Pedido -->
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-box-seam text-primary" aria-hidden="true"></i>
+                        <span class="fw-semibold text-dark">{{ pedido.producto_nombre }} x {{ pedido.cantidad }}</span>
+                    </div>
+                    <span class="text-muted small">${{ pedido.precio_unitario }} c/u</span>
+                </div>
+
+                <!-- Dirección y Teléfono en caja sutil -->
+                <div class="border rounded-3 p-2 px-3 text-muted small d-flex align-items-center gap-2 bg-white">
+                    <i class="bi bi-geo-alt text-primary fs-5" aria-hidden="true"></i>
+                    <span>{{ pedido.direccion }}, Tel. {{ pedido.telefono }}</span>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- PIE DE TARJETA: TOTAL, CAMBIO DE ESTADO Y BOTÓN DE ELIMINAR       -->
+            <!-- ================================================================= -->
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-3">
+                <div class="fs-5 fw-bold text-dark">
+                    Total <span class="text-primary">${{ pedido.total }}</span>
+                </div>
+
+                <!-- Contenedor unificado con altura y diseño coherente -->
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Formulario para cambiar estado -->
+                    <form method="POST" action="{% url 'actualizar_estado_pedido' pedido.id %}" class="d-flex align-items-center gap-2 m-0">
+                        {% csrf_token %}
+                        <!-- Selector con la misma altura de los botones (sin clases -sm) -->
+                        <select name="estado" class="form-select rounded-3 shadow-none" style="height: 38px; font-size: 0.9rem;" aria-label="Cambiar estado del pedido #{{ pedido.codigo }}">
+                            <option value="Pendiente" {% if pedido.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                            <option value="Enviado" {% if pedido.estado == 'Enviado' %}selected{% endif %}>Enviado</option>
+                            <option value="Entregado" {% if pedido.estado == 'Entregado' %}selected{% endif %}>Entregado</option>
+                            <option value="Cancelado" {% if pedido.estado == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary rounded-3 px-3 d-flex align-items-center justify-content-center text-nowrap" style="height: 38px;">
+                            <i class="bi bi-check-lg me-1" aria-hidden="true"></i> Guardar
+                        </button>
+                    </form>
+
+                    <!-- Formulario para eliminar / cancelar el pedido -->
+                    <form method="POST" action="{% url 'eliminar_pedido_admin' pedido.id %}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este pedido?');" class="m-0">
+                        {% csrf_token %}
+                        <!-- Botón de eliminar con la misma altura exacta (38px) y ancho uniforme -->
+                        <button type="submit" class="btn btn-outline-danger rounded-3 px-3 d-flex align-items-center justify-content-center" style="height: 38px;" title="Eliminar pedido" aria-label="Eliminar pedido #{{ pedido.codigo }}">
+                            <i class="bi bi-trash" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+        <!-- Estado vacío si no hay pedidos -->
+        <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+            <i class="bi bi-inbox fs-1 text-muted d-block mb-2" aria-hidden="true"></i>
+            <h2 class="h5 text-muted fw-bold">No hay pedidos registrados</h2>
+            <p class="text-muted small">Los nuevos pedidos de los clientes aparecerán aquí.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

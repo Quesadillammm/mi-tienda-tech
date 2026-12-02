@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic[email]
+pymongo
+motor
+python-dotenv
+python-jose
+passlib[bcrypt]
+bcrypt==4.0.1

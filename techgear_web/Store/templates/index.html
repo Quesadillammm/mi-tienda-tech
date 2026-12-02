@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}TechGear - Inicio{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero { background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 60%, var(--brand-2) 140%); color: #fff; }
+    .hero h1 { font-weight: 800; }
+    .cat-card { border: 0; transition: transform .2s, box-shadow .2s; }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,.1); }
+    .cat-card i { font-size: 2.2rem; color: var(--brand); }
+    .product-card { border: 0; transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,.12); }
+    .product-img { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; border-radius: .5rem .5rem 0 0; }
+    .old-price { text-decoration: line-through; color: #94a3b8; font-size: .9rem; }
+    .promo { background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: #fff; border-radius: 1rem; }
+    .cart-fab { position: fixed; right: 20px; bottom: 20px; z-index: 1030; border-radius: 50px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    section[id] { scroll-margin-top: 70px; }
+</style>
+{% endblock %}
+
+{% block fullwidth %}
+<!-- Hero -->
+<header id="inicio" class="hero py-5">
+  <div class="container py-4">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="badge bg-primary mb-3">Nuevos lanzamientos 2026</span>
+        <h1 class="display-4">La mejor tecnología al mejor precio</h1>
+        <p class="lead text-white-50">Portátiles, celulares, gaming y accesorios con garantía y envío a todo el país.</p>
+        <a href="#productos" class="btn btn-brand btn-lg me-2">Ver productos</a>
+        <a href="#ofertas" class="btn btn-outline-light btn-lg">Ofertas</a>
+      </div>
+      <div class="col-lg-6 text-center d-none d-lg-block">
+        <i class="bi bi-laptop" style="font-size:9rem;color:#93c5fd" aria-hidden="true"></i>
+        <i class="bi bi-phone" style="font-size:7rem;color:#c4b5fd" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Beneficios -->
+<section class="py-4 bg-white border-bottom">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3"><i class="bi bi-truck fs-3 text-primary" aria-hidden="true"></i><div class="fw-semibold">Envío rápido</div></div>
+      <div class="col-6 col-md-3"><i class="bi bi-shield-check fs-3 text-primary" aria-hidden="true"></i><div class="fw-semibold">Garantía oficial</div></div>
+      <div class="col-6 col-md-3"><i class="bi bi-credit-card fs-3 text-primary" aria-hidden="true"></i><div class="fw-semibold">Pago seguro</div></div>
+      <div class="col-6 col-md-3"><i class="bi bi-headset fs-3 text-primary" aria-hidden="true"></i><div class="fw-semibold">Soporte 24/7</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Categorías -->
+<section id="categorias" class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Categorías</h2>
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=port" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-laptop" aria-hidden="true"></i><div class="fw-semibold mt-2">Portátiles</div></div></a></div>
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=celular" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-phone" aria-hidden="true"></i><div class="fw-semibold mt-2">Celulares</div></div></a></div>
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=gaming" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-controller" aria-hidden="true"></i><div class="fw-semibold mt-2">Gaming</div></div></a></div>
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=audio" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-headphones" aria-hidden="true"></i><div class="fw-semibold mt-2">Audio</div></div></a></div>
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=wearable" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-smartwatch" aria-hidden="true"></i><div class="fw-semibold mt-2">Wearables</div></div></a></div>
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=perif" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-keyboard" aria-hidden="true"></i><div class="fw-semibold mt-2">Periféricos</div></div></a></div>
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=cámara" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-camera" aria-hidden="true"></i><div class="fw-semibold mt-2">Cámaras</div></div></a></div>
+      <div class="col-6 col-md-3"><a href="{% url 'catalogo' %}?q=red" class="text-decoration-none text-dark"><div class="card cat-card text-center p-4"><i class="bi bi-hdd-network" aria-hidden="true"></i><div class="fw-semibold mt-2">Redes</div></div></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Productos -->
+<section id="productos" class="py-5 bg-white">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold mb-0">Productos destacados</h2>
+      <a href="{% url 'catalogo' %}" class="btn btn-outline-dark">Ver catálogo completo</a>
+    </div>
+    <div class="row g-4" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- Banner de ofertas -->
+<section id="ofertas" class="py-5">
+  <div class="container">
+    <div class="promo p-5 text-center">
+      <h2 class="fw-bold">Hasta 30% de descuento en gaming</h2>
+      <p class="mb-4">Solo esta semana. Suscríbete y recibe el cupón en tu correo.</p>
+      <form class="row g-2 justify-content-center" onsubmit="event.preventDefault();alert('¡Gracias por suscribirte!')">
+        <div class="col-12 col-md-5"><input type="email" class="form-control form-control-lg" placeholder="tu@correo.com" aria-label="Correo electrónico para suscribirse" required></div>
+        <div class="col-12 col-md-auto"><button class="btn btn-dark btn-lg" type="submit">Suscribirme</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section id="contacto" class="py-5 bg-white">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h2 class="fw-bold">Contáctanos</h2>
+        <p class="text-muted">¿Dudas sobre un producto o tu pedido? Escríbenos.</p>
+        <p><i class="bi bi-geo-alt text-primary" aria-hidden="true"></i> Medellín, Colombia</p>
+        <p><i class="bi bi-envelope text-primary" aria-hidden="true"></i> contacto@techgear.example</p>
+        <p><i class="bi bi-telephone text-primary" aria-hidden="true"></i> +57 300 000 0000</p>
+      </div>
+      <div class="col-md-6">
+        <form onsubmit="event.preventDefault();alert('Mensaje enviado (demo)')">
+          <div class="mb-3"><input class="form-control" placeholder="Nombre" aria-label="Nombre completo" required></div>
+          <div class="mb-3"><input type="email" class="form-control" placeholder="Correo" aria-label="Correo electrónico" required></div>
+          <div class="mb-3"><textarea class="form-control" rows="4" placeholder="Mensaje" aria-label="Mensaje o consulta" required></textarea></div>
+          <button class="btn btn-brand" type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Arreglo de productos destacados en la página de inicio
+  const products = [
+    { id: 1, name: 'Portátil Pro 15"',     price: 3200000, old: 3800000, tag: 'Nuevo', imagen: '/static/img/portatil.png' },
+    { id: 2, name: 'Smartphone X Ultra',    price: 2400000, old: 2700000, tag: '-11%', imagen: '/static/img/smartphone.png' },
+    { id: 3, name: 'Audífonos Wireless ANC',price: 450000,  old: 600000,  tag: '-25%', imagen: '/static/img/audifonos.png' },
+    { id: 4, name: 'Smartwatch Fit 5',      price: 380000,  old: 450000,  tag: 'Top',  imagen: '/static/img/smartwatch.png' },
+    { id: 5, name: 'Teclado Mecánico RGB',  price: 260000,  old: 320000,  tag: '-19%', imagen: '/static/img/teclado.png' },
+    { id: 6, name: 'Control Gamer Pro',     price: 210000,  old: 260000,  tag: 'Gaming', imagen: '/static/img/control.png' },
+    { id: 7, name: 'Cámara 4K Action',      price: 520000,  old: 650000,  tag: '-20%', imagen: '/static/img/camara.png' },
+    { id: 8, name: 'Router WiFi 6',         price: 290000,  old: 340000,  tag: 'Oferta', imagen: '/static/img/router.png' }
+  ];
+
+  const fmt = n => '$' + n.toLocaleString('es-CO');
+
+  document.getElementById('productGrid').innerHTML = products.map(p => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card h-100 shadow-sm">
+        <div class="p-3 text-center" style="height: 170px; background: #f8f9fa;">
+          <img src="${p.imagen}" alt="${p.name}" class="w-100 h-100 object-fit-contain">
+        </div>
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-dark align-self-start mb-2">${p.tag}</span>
+          <h3 class="h6 card-title fw-bold">${p.name}</h3>
+          <div class="mt-auto">
+            <div class="old-price">${fmt(p.old)}</div>
+            <div class="fw-bold fs-5 mb-2">${fmt(p.price)}</div>
+            <a href="/catalogo/?q=${encodeURIComponent(p.name)}" class="btn btn-brand w-100 text-decoration-none">
+              <i class="bi bi-cart-plus" aria-hidden="true"></i> Agregar
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+</script>
+{% endblock %}

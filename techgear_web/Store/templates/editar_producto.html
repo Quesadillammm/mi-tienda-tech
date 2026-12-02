@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}TechGear - Editar Producto{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-body p-4">
+                    <!-- Icono y título dentro del contenedor -->
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-4 me-3 fs-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h1 class="h4 fw-bold mb-0">Editar Producto</h1>
+                            <p class="text-muted small mb-0">Actualiza los datos del inventario.</p>
+                        </div>
+                    </div>
+
+                    <!-- Formulario -->
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label small fw-semibold text-muted">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" class="form-control" value="{{ producto.nombre }}" placeholder="{{ producto.nombre }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="categoria" class="form-label small fw-semibold text-muted">Categoría</label>
+                            <input type="text" id="categoria" name="categoria" class="form-control" value="{{ producto.categoria }}" placeholder="{{ producto.categoria }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="precio" class="form-label small fw-semibold text-muted">Precio</label>
+                            <input type="number" step="0.01" id="precio" name="precio" class="form-control" value="{{ producto.precio }}" placeholder="{{ producto.precio }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="stock" class="form-label small fw-semibold text-muted">Stock</label>
+                            <input type="number" id="stock" name="stock" class="form-control" value="{{ producto.stock }}" placeholder="{{ producto.stock }}" required>
+                        </div>
+                        <button type="submit" class="btn btn-brand w-100 text-white fw-bold mt-2">Guardar Cambios</button>
+                        <div class="text-center mt-3">
+                            <a href="{% url 'dashboard' %}" class="text-decoration-none small text-muted">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

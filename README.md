@@ -1,57 +1,62 @@
 # 🚀 TechGear 🛒 - Plataforma E-Commerce Híbrida (Monorepo)
 
-**TechGear** es una solución web de comercio electrónico moderna, rápida e integrada mediante una arquitectura híbrida de Django en el frontend/plantillas y conexión a base de datos y servicios backend.
-Utiliza **FastAPI** como backend dinámico respaldado por **MongoDB Atlas**, y un frontend responsive en **Django** con integración fluida de Bootstrap y consumo de servicios RESTful.
+**TechGear** es una solución web de comercio electrónico moderna, rápida e integrada mediante una arquitectura híbrida con **Django** en el frontend/plantillas y **FastAPI** como API RESTful conectada a **MongoDB Atlas**, con interfaz personalizada de alto contraste (*Obsidian & Cyber Emerald*).
 
 ---
 
 ## 🛠️ Arquitectura y Tecnologías
 
-* **Backend (API REST):** [FastAPI](https://fastapi.tiangolo.com/) | Deployed on **Render**
-* **Frontend (Web Application):** [Django](https://www.djangoproject.com/) | Deployed on **Vercel**
-* **Base de Datos:** [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) (Colecciones `usuarios` y `productos`)
-* **Autenticación:** Hashing de credenciales seguro con `Passlib` / `Bcrypt` y gestión de sesiones mediante roles (`es_admin`, `rol`).
-* **Estilos:** Bootstrap 5, Bootstrap Icons y CSS customizado.
+- **Backend (API REST):** [FastAPI](https://fastapi.tiangolo.com/) | Desplegado en **Vercel**
+- **Frontend (Web Application):** [Django](https://www.djangoproject.com/) | Desplegado en **Vercel**
+- **Base de Datos:** [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) (Colecciones `usuarios`, `productos` y `pedidos`)
+- **Autenticación:** Encriptación de credenciales con `Passlib` / `Bcrypt` y gestión de sesiones con control de acceso por roles (`rol`, `es_admin`).
+- **Estilos y Tipografía:** Bootstrap 5.3, Bootstrap Icons, Google Fonts (`Space Grotesk` e `Inter`) y CSS personalizado.
 
 ---
 
 ## ⚙️ Características Principales
 
 1. **Catálogo Dinámico de Productos:**
-   - Consulta dinámica de productos desde MongoDB Atlas a través de endpoints de FastAPI.
-   - Filtrado interactivo por categorías, ordenamiento dinámico por precio/nombre y soporte de búsqueda en tiempo real.
+   - Consulta en tiempo real de productos desde MongoDB Atlas a través de los endpoints de FastAPI.
+   - Filtrado interactivo por categorías, ordenamiento dinámico por precio/nombre y barra de búsqueda.
 
 2. **Flujo Completo de Autenticación:**
-   - Registro de usuarios con encriptación de contraseñas.
-   - Inicio de sesión validado mediante consumo de API (JSON Payload).
-   - Control de acceso por roles para funciones de administración.
+   - Registro de usuarios con hashing seguro de contraseñas.
+   - Inicio de sesión validado contra la API y recuperación de cuenta.
+   - Control de permisos por rol (`cliente` y `admin`).
 
-3. **Panel de Administración (CRUD):**
-   - Creación, actualización y eliminación de productos restringido únicamente a usuarios administradores (`es_admin: true`).
+3. **Gestión de Pedidos y Panel de Administración (CRUD):**
+   - Carrito y seguimiento de pedidos para clientes (`Mis pedidos`) con edición de cantidades y cancelación en estado pendiente.
+   - Panel administrativo (`Dashboard`) exclusivo para administradores (`rol: "admin"` / `es_admin: true`) para crear, editar y eliminar productos, así como gestionar el estado de los envíos.
 
 ---
 
 ## 📋 Variables de Entorno
 
-### Backend (FastAPI / Render)
+### Backend (`techgear_api` / Vercel)
 ```env
-MONGO_URI=mongodb+srv://<usuario>:<password>@<cluster>.mongodb.net/<dbname>?retryWrites=true&w=majority
-SECRET_KEY=tu_clave_secreta_aqui
+MONGODB_URI=mongodb+srv://<usuario>:<password>@<cluster>.mongodb.net/<dbname>?retryWrites=true&w=majority
+SECRET_KEY=tu_clave_secreta_api
 ```
 
-### Frontend (Django / Vercel)
+### Frontend (`techgear_web` / Vercel)
 ```env
-API_URL=https://taller2-techgear-api.onrender.com
+API_URL=[https://tu-backend-techgear.vercel.app](https://tu-backend-techgear.vercel.app)
 SECRET_KEY=tu_django_secret_key
 DEBUG=False
 ```
 
 ---
 
-## 🚀 Despliegue en Producción
+## 🚀 Despliegue en Producción (Vercel)
 
-* **Backend API:** Disponible en Render. Documentación interactiva de endpoints accesible en `/docs` (Swagger UI).
-* **Frontend Web:** Desplegado de forma continua en Vercel.
+El proyecto está configurado como **monorepo** con despliegues independientes en **Vercel**:
+- **Backend API (`Root Directory: techgear_api`):** Documentación interactiva de endpoints disponible en `/docs` (Swagger UI).
+- **Frontend Web (`Root Directory: techgear_web`):** Aplicación web principal conectada mediante la variable `API_URL`.
+
+### 🌐 Enlaces de Despliegue
+- **Frontend (Vercel):** [https://techgear-store.vercel.app/](https://techgear-store.vercel.app/) *(reemplaza con tu dominio asignado en Vercel)*
+- **Backend / API (Vercel):** [https://techgear-api.vercel.app/](https://techgear-api.vercel.app/) *(reemplaza con tu dominio asignado en Vercel)*
 
 ---
 
@@ -59,56 +64,51 @@ DEBUG=False
 
 1. **Clonar repositorio:**
    ```bash
-   git clone https://github.com/tu-usuario/techgear-monorepo.git
-   cd techgear-monorepo
+   git clone [https://github.com/Quesadillammm/mi-tienda-tech.git](https://github.com/Quesadillammm/mi-tienda-tech.git)
+   cd mi-tienda-tech
    ```
 
-2. **Ejecutar Backend (FastAPI):**
+2. **Ejecutar Backend (FastAPI en puerto 8001):**
    ```bash
-   cd api
-   python -m venv venv
-   source venv/bin/activate  # En Windows: venv\Scripts\activate
+   cd techgear_api
+   py -m venv venv
+   .\venv\Scripts\activate  # En Linux/Mac: source venv/bin/activate
    pip install -r requirements.txt
-   uvicorn main:app --reload
+   uvicorn main:app --reload --port 8001
    ```
+   *(Recuerda crear el archivo `.env` dentro de `techgear_api/` con `MONGODB_URI` y `SECRET_KEY`).*
 
-3. **Ejecutar Frontend (Django):**
+3. **Ejecutar Frontend (Django en puerto 8000):**
+   En una segunda terminal desde la raíz del proyecto:
    ```bash
-   cd web
-   python -m venv venv
-   source venv/bin/activate  # En Windows: venv\Scripts\activate
+   cd techgear_web
+   py -m venv venv
+   .\venv\Scripts\activate  # En Linux/Mac: source venv/bin/activate
    pip install -r requirements.txt
    python manage.py runserver
    ```
----
-
-## 🌐 Enlaces de Despliegue
-* **Frontend (Vercel):** [https://taller2-tech-gear-api.vercel.app/](https://taller2-tech-gear-api.vercel.app/)
-* **Backend / API (Render):** [https://taller2-tech-gear-api.onrender.com](https://taller2-tech-gear-api.onrender.com)
 
 ---
 
 ## 📱 Diseño Responsivo
-El proyecto cuenta con un diseño **100% responsivo** implementado con **Bootstrap 5.3**, asegurando una experiencia de usuario fluida, adaptada y optimizada para dispositivos móviles, tablets y equipos de escritorio.
+La interfaz cuenta con un diseño **100% responsivo** construido sobre **Bootstrap 5.3**, adaptado para dispositivos móviles, tablets y pantallas de escritorio.
 
 ---
 
-## 🗂️ Estructura del Proyecto (Encarpetado)
+## 🗂️ Estructura del Proyecto
 
 ```text
-Taller2_Python_TechGear/
+mi-tienda-tech/
 ├── .gitignore
-├── db.sqlite3
-├── estructura.txt
 ├── README.md
-├── structure.sh
 │
-├── techgear_api/               # Backend en FastAPI con MongoDB
-│   ├── .env
+├── techgear_api/               # Backend en FastAPI con MongoDB Atlas
+│   ├── .env                    # Variables de entorno locales (no incluido en Git)
 │   ├── .gitignore
 │   ├── main.py
 │   ├── requirements.txt
 │   ├── seguridad.py
+│   ├── vercel.json             # Configuración de despliegue serverless en Vercel
 │   ├── __init__.py
 │   ├── db/
 │   │   └── database.py
@@ -121,20 +121,19 @@ Taller2_Python_TechGear/
 └── techgear_web/               # Frontend y vistas en Django
     ├── .gitignore
     ├── asgi.py
-    ├── db.sqlite3
     ├── manage.py
     ├── requirements.txt
-    ├── services.py
+    ├── services.py             # Consumo de endpoints FastAPI
     ├── settings.py
     ├── urls.py
-    ├── vercel.json
+    ├── vercel.json             # Configuración de despliegue en Vercel
     ├── views.py
     ├── wsgi.py
     ├── __init__.py
     └── Store/                  # Aplicación principal de la tienda
         ├── migrations/
         ├── static/
-        │   └── img/            # Imágenes PNG transparentes locales
+        │   └── img/            # Imágenes PNG locales de productos
         │       ├── audifonos.png
         │       ├── camara.png
         │       ├── control.png
@@ -155,3 +154,9 @@ Taller2_Python_TechGear/
             ├── recuperar.html
             ├── register.html
             └── techstore.html
+```
+
+---
+
+## ✒️ Autor
+- **Andrés Camilo Córdoba Ramírez** — [@Quesadillammm](https://github.com/Quesadillammm)

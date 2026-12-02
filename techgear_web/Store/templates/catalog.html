@@ -7,53 +7,51 @@
 {% block extra_head %}
 <style>
   .page-head {
-    background: linear-gradient(
-      135deg,
-      var(--dark) 0%,
-      #1e1b4b 60%,
-      var(--brand-2) 140%
-    );
+    background: radial-gradient(circle at 90% 20%, rgba(16, 185, 129, 0.28), transparent 45%),
+                linear-gradient(135deg, #090d16 0%, #111827 100%);
     color: #fff;
-    border-radius: 1rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .cat-card {
-    border: 2px solid transparent;
-    transition:
-      transform 0.2s,
-      box-shadow 0.2s;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background: #fff;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   }
   .cat-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--brand);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   }
   .cat-card i {
-    font-size: 2.2rem;
+    font-size: 2rem;
     color: var(--brand);
   }
   .cat-card.activa {
-    border-color: var(--brand);
-    background: #eff6ff;
+    border: 2px solid var(--brand);
+    background: #ecfdf5;
   }
   .product-card {
-    border: 0;
-    transition:
-      transform 0.2s,
-      box-shadow 0.2s;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.15rem;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
   }
   .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    transform: translateY(-5px);
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
   }
   .product-img {
-    height: 170px;
-    overflow: hidden;
-    background: #f8f9fa;
-    border-radius: 0.5rem 0.5rem 0 0;
+    height: 180px;
+    background: radial-gradient(circle, #ffffff 30%, #f1f5f9 100%);
+    position: relative;
   }
   .old-price {
     text-decoration: line-through;
     color: #94a3b8;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
   section[id] {
     scroll-margin-top: 80px;
@@ -63,21 +61,17 @@
 
 {% block content %}
 <!-- Encabezado con buscador -->
-<div class="page-head p-4 p-md-5 mb-4">
+<div class="page-head p-4 p-md-5 mb-4 shadow-sm">
   <div class="row align-items-center g-3">
     <div class="col-md-7">
+      <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(16,185,129,0.18); color: #34d399;">TIENDA OFICIAL</span>
       <h1 class="fw-bold mb-1">Catálogo</h1>
       <p class="text-white-50 mb-0">
         {% if q %}Resultados para "<strong class="text-white">{{ q }}</strong>"{% else %}Todos los productos disponibles en TechGear{% endif %}
       </p>
     </div>
     <div class="col-md-5">
-      <form
-        method="get"
-        action="{% url 'catalogo' %}"
-        class="d-flex"
-        role="search"
-      >
+      <form method="get" action="{% url 'catalogo' %}" class="d-flex gap-2" role="search">
         {% if categoria_sel %}
         <input type="hidden" name="categoria" value="{{ categoria_sel }}" />
         {% endif %}
@@ -85,11 +79,11 @@
           type="search"
           name="q"
           value="{{ q }}"
-          class="form-control me-2"
+          class="form-control rounded-pill px-4"
           placeholder="Buscar por nombre o categoría..."
           aria-label="Buscar por nombre o categoría"
         />
-        <button class="btn btn-brand" type="submit" aria-label="Buscar">
+        <button class="btn btn-brand rounded-pill px-4" type="submit" aria-label="Buscar">
           <i class="bi bi-search" aria-hidden="true"></i>
         </button>
       </form>
@@ -99,9 +93,9 @@
 
 {% if usuario.es_admin %}
 <div class="mb-3">
-  <a href="{% url 'dashboard' %}" class="btn btn-dark btn-sm"
-    ><i class="bi bi-speedometer2" aria-hidden="true"></i> Panel de administración</a
-  >
+  <a href="{% url 'dashboard' %}" class="btn btn-dark rounded-pill px-3 btn-sm">
+    <i class="bi bi-speedometer2 text-brand me-1" aria-hidden="true"></i> Panel de administración
+  </a>
 </div>
 {% endif %}
 
@@ -110,9 +104,9 @@
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="fw-bold mb-0">Categorías</h2>
     {% if categoria_sel %}
-    <a href="{% url 'catalogo' %}" class="btn btn-outline-dark btn-sm"
-      ><i class="bi bi-x-lg" aria-hidden="true"></i> Quitar filtro</a
-    >
+    <a href="{% url 'catalogo' %}" class="btn btn-outline-dark rounded-pill btn-sm px-3">
+      <i class="bi bi-x-lg me-1" aria-hidden="true"></i> Quitar filtro
+    </a>
     {% endif %}
   </div>
   <div class="row g-3">
@@ -122,14 +116,10 @@
         href="{% url 'catalogo' %}?categoria={{ c.nombre|urlencode }}{% if q %}&q={{ q|urlencode }}{% endif %}#productos"
         class="text-decoration-none text-dark"
       >
-        <div
-          class="card cat-card text-center p-4 {% if c.activa %}activa{% endif %}"
-        >
+        <div class="card cat-card text-center p-4 {% if c.activa %}activa{% endif %}">
           <i class="bi {{ c.icono }}" aria-hidden="true"></i>
-          <div class="fw-semibold mt-2">{{ c.nombre }}</div>
-          <small class="text-muted"
-            >{{ c.cantidad }} producto{{ c.cantidad|pluralize }}</small
-          >
+          <div class="fw-bold mt-2">{{ c.nombre }}</div>
+          <small class="text-muted">{{ c.cantidad }} producto{{ c.cantidad|pluralize }}</small>
         </div>
       </a>
     </div>
@@ -139,18 +129,13 @@
 
 <!-- Productos -->
 <section id="productos" class="mb-5 pb-4">
-  <div
-    class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
-  >
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <h2 class="fw-bold mb-0">
-      {% if categoria_sel %} {{ categoria_sel }} {% else %} Productos destacados
-      {% endif %}
-      <small class="text-muted fs-6 ms-2"
-        >{{ productos|length }} producto{{ productos|length|pluralize }}</small
-      >
+      {% if categoria_sel %} {{ categoria_sel }} {% else %} Productos destacados {% endif %}
+      <span class="badge bg-brand-soft rounded-pill fs-6 ms-2">{{ productos|length }} producto{{ productos|length|pluralize }}</span>
     </h2>
     {% if productos %}
-    <select id="orden" class="form-select w-auto" aria-label="Ordenar productos por">
+    <select id="orden" class="form-select w-auto rounded-pill px-3" aria-label="Ordenar productos por">
       <option value="">Ordenar por</option>
       <option value="asc">Menor precio</option>
       <option value="desc">Mayor precio</option>
@@ -167,12 +152,9 @@
       data-precio="{{ p.precio|default:0|unlocalize }}"
       data-nombre="{{ p.nombre|lower }}"
     >
-      <div class="card product-card h-100 shadow-sm">
-        <!-- Imagen PNG local transparente con mapeo inteligente -->
-        <div
-          class="p-3 text-center product-img"
-          style="height: 170px; background: #f8f9fa"
-        >
+      <div class="card product-card h-100 bg-white shadow-sm">
+        <div class="p-3 text-center product-img">
+          <span class="badge bg-dark rounded-pill position-absolute top-0 start-0 m-3">{{ p.etiqueta|default:p.categoria|default:"Otros" }}</span>
           {% with cat=p.categoria|lower nombre=p.nombre|lower %}
             {% if p.imagen %}
               <img src="{{ p.imagen }}" alt="{{ p.nombre }}" class="w-100 h-100 object-fit-contain" />
@@ -196,28 +178,18 @@
           {% endwith %}
         </div>
         <div class="card-body d-flex flex-column">
-          <span class="badge bg-dark align-self-start mb-2"
-            >{{ p.etiqueta|default:p.categoria|default:"Otros" }}</span
-          >
           <h3 class="h6 card-title mb-1 fw-bold">{{ p.nombre }}</h3>
-          <small class="text-muted mb-2"
-            >{{ p.categoria|default:"Otros" }}</small
-          >
+          <small class="text-muted mb-2">{{ p.categoria|default:"Otros" }}</small>
           <div class="mt-auto">
             {% if p.precio_anterior %}
-            <div class="old-price">
-              ${{ p.precio_anterior|floatformat:"0g" }}
-            </div>
+            <div class="old-price">${{ p.precio_anterior|floatformat:"0g" }}</div>
             {% endif %}
-            <div class="fw-bold fs-5 mb-2">
-              ${{ p.precio|default:0|floatformat:"0g" }}
-            </div>
+            <div class="fw-bold fs-5 text-dark mb-2">${{ p.precio|default:0|floatformat:"0g" }}</div>
 
             <!-- Stock visible siempre -->
-            <div class="mb-2">
-              <span class="badge bg-light text-dark border">
-                <i class="bi bi-box-seam" aria-hidden="true"></i> Stock disponible:
-                <strong>{{ p.stock|default:0 }}</strong>
+            <div class="mb-3">
+              <span class="badge bg-brand-soft rounded-pill px-2 py-1">
+                <i class="bi bi-box-seam me-1" aria-hidden="true"></i> Stock: <strong>{{ p.stock|default:0 }}</strong>
               </span>
             </div>
 
@@ -225,11 +197,7 @@
             <form method="post" action="{% url 'agregar_pedido' %}">
               {% csrf_token %}
               <input type="hidden" name="producto_id" value="{{ p.id }}" />
-              <input
-                type="hidden"
-                name="producto_nombre"
-                value="{{ p.nombre }}"
-              />
+              <input type="hidden" name="producto_nombre" value="{{ p.nombre }}" />
               <input type="hidden" name="precio" value="{{ p.precio }}" />
 
               <div class="input-group input-group-sm">
@@ -237,14 +205,14 @@
                   type="number"
                   name="cantidad"
                   id="qty-{{ forloop.counter }}"
-                  class="form-control text-center"
+                  class="form-control text-center rounded-start-pill"
                   value="1"
                   min="1"
                   max="{{ p.stock|default:10 }}"
                   aria-label="Cantidad para {{ p.nombre }}"
                 />
-                <button class="btn btn-brand" type="submit">
-                  <i class="bi bi-cart-plus" aria-hidden="true"></i> Agregar
+                <button class="btn btn-brand rounded-end-pill px-3" type="submit">
+                  <i class="bi bi-cart-plus me-1" aria-hidden="true"></i> Agregar
                 </button>
               </div>
             </form>
@@ -255,16 +223,14 @@
     {% endfor %}
   </div>
   {% else %}
-  <div class="text-center py-5">
+  <div class="text-center py-5 bg-white rounded-4 border">
     <i class="bi bi-search fs-1 text-muted" aria-hidden="true"></i>
-    <h3 class="mt-3">No encontramos productos</h3>
+    <h3 class="mt-3 fw-bold">No encontramos productos</h3>
     <p class="text-muted">
       {% if q or categoria_sel %}No hay resultados con los filtros actuales.{% else %}Todavía no hay productos en el catálogo.{% endif %}
     </p>
     {% if q or categoria_sel %}
-    <a href="{% url 'catalogo' %}" class="btn btn-brand"
-      >Ver todo el catálogo</a
-    >
+    <a href="{% url 'catalogo' %}" class="btn btn-brand rounded-pill px-4">Ver todo el catálogo</a>
     {% endif %}
   </div>
   {% endif %}

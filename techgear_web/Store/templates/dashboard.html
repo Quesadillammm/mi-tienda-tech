@@ -2,11 +2,11 @@
 {% block content %}
 <div class="container my-4">
     
-    <!-- Botón superior o cabecera adicional si deseas -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-    <div class="d-flex align-items-center gap-3">
-            <div class="bg-primary-subtle text-primary rounded-3 p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; min-width: 50px;">
-                <i class="bi bi-speedometer2 fs-4" aria-hidden="true"></i>
+    <!-- Cabecera del Panel -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <div class="bg-brand-soft rounded-4 p-3 d-flex align-items-center justify-content-center" style="width: 54px; height: 54px; min-width: 54px;">
+                <i class="bi bi-speedometer2 fs-4 text-brand" aria-hidden="true"></i>
             </div>
             <div>
                 <h1 class="h2 fw-bold text-dark mb-0">Panel de administración</h1>
@@ -14,27 +14,26 @@
             </div>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <a href="{% url 'lista_pedidos' %}" class="btn btn-outline-primary rounded-pill px-3 py-2">
+            <a href="{% url 'lista_pedidos' %}" class="btn btn-outline-dark rounded-pill px-4 py-2">
                 <i class="bi bi-receipt me-1" aria-hidden="true"></i> Pedidos
             </a>
-            <a href="{% url 'crear_producto' %}" class="btn btn-primary rounded-pill px-3 py-2">
+            <a href="{% url 'crear_producto' %}" class="btn btn-brand rounded-pill px-4 py-2">
                 <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Nuevo producto
             </a>
         </div>
     </div>
 
-    <!-- Contenedor principal de Productos (Estilo idéntico a la imagen) -->
-    <div class="card shadow-sm border-0 rounded-4 p-3">
+    <!-- Contenedor principal de Productos -->
+    <div class="card shadow-sm border rounded-4 p-3 bg-white">
         
         <!-- Cabecera de la Tarjeta -->
         <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom mb-3">
             <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-box-seam fs-5 text-muted" aria-hidden="true"></i>
-                <h2 class="h5 mb-0 fw-bold text-dark">Productos</h2>
+                <i class="bi bi-box-seam fs-5 text-brand" aria-hidden="true"></i>
+                <h2 class="h5 mb-0 fw-bold text-dark">Inventario de Productos</h2>
             </div>
-            <!-- Contador de productos -->
-            <span class="badge bg-light text-dark border rounded-pill px-3 py-2 fw-bold">
-                {{ productos|length }}
+            <span class="badge bg-brand-soft rounded-pill px-3 py-2 fw-bold">
+                {{ productos|length }} registrados
             </span>
         </div>
 
@@ -53,14 +52,12 @@
                 <tbody>
                     {% for prod in productos %}
                     <tr>
-                        <!-- Columna Producto: Imagen miniatura + Nombre -->
                         <td class="ps-3 py-3">
                             <div class="d-flex align-items-center gap-3">
                                 {% if prod.imagen %}
-                                    <img src="{{ prod.imagen }}" alt="{{ prod.nombre }}" class="rounded-3 border" style="width: 45px; height: 45px; object-fit: cover;">
+                                    <img src="{{ prod.imagen }}" alt="{{ prod.nombre }}" class="rounded-3 border bg-light p-1" style="width: 48px; height: 48px; object-fit: contain;">
                                 {% else %}
-                                    <!-- Imagen por defecto si el producto no tiene foto -->
-                                    <div class="bg-light rounded-3 border d-flex align-items-center justify-content-center text-secondary" style="width: 45px; height: 45px; min-width: 45px;">
+                                    <div class="bg-light rounded-3 border d-flex align-items-center justify-content-center text-secondary" style="width: 48px; height: 48px; min-width: 48px;">
                                         <i class="bi bi-image fs-6" aria-hidden="true"></i>
                                     </div>
                                 {% endif %}
@@ -68,31 +65,27 @@
                             </div>
                         </td>
 
-                        <!-- Columna Categoría (Estilo Badge suave) -->
                         <td>
-                            <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1 rounded-pill">
+                            <span class="badge bg-brand-soft fw-semibold px-3 py-1 rounded-pill">
                                 {{ prod.categoria }}
                             </span>
                         </td>
 
-                        <!-- Columna Precio -->
                         <td class="fw-bold text-dark">
                             ${{ prod.precio|floatformat:0 }}
                         </td>
 
-                        <!-- Columna Stock (Estilo Pastilla Verde) -->
                         <td>
-                            <span class="badge bg-success text-white rounded-pill px-2 py-1 fw-bold">
-                                {{ prod.stock }}
+                            <span class="badge bg-dark text-white rounded-pill px-3 py-1 fw-bold">
+                                {{ prod.stock }} unid.
                             </span>
                         </td>
 
-                        <!-- Columna Acciones (Botones de Editar y Eliminar) -->
                         <td class="text-end pe-3">
-                            <a href="{% url 'editar_producto' prod.id %}" class="btn btn-sm btn-outline-primary rounded-2 px-2 py-1 me-1" title="Editar" aria-label="Editar {{ prod.nombre }}">
+                            <a href="{% url 'editar_producto' prod.id %}" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1 me-1" title="Editar" aria-label="Editar {{ prod.nombre }}">
                                 <i class="bi bi-pencil" aria-hidden="true"></i>
                             </a>
-                            <a href="{% url 'eliminar_producto' prod.id %}" class="btn btn-sm btn-outline-danger rounded-2 px-2 py-1" title="Eliminar" aria-label="Eliminar {{ prod.nombre }}" onclick="return confirm('¿Estás seguro de eliminar este producto?');">
+                            <a href="{% url 'eliminar_producto' prod.id %}" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1" title="Eliminar" aria-label="Eliminar {{ prod.nombre }}" onclick="return confirm('¿Estás seguro de eliminar este producto?');">
                                 <i class="bi bi-trash" aria-hidden="true"></i>
                             </a>
                         </td>

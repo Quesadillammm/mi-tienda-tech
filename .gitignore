@@ -1,16 +1,26 @@
-# Entorno virtual
+# Bytecode y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
 venv/
 .venv/
 env/
+ENV/
+
+# Variables de entorno y secretos
 .env
+.env.*
 
-# Script de estructura
-structure.sh
+# Base de datos local de Django
+db.sqlite3
+db.sqlite3-journal
 
-# Python
-__pycache__/
+# Archivos temporales de Vercel
+.vercel
 
-# Editores / sistema operativo
+# Editores y sistema operativo
 .vscode/
 .idea/
 .DS_Store

@@ -59,8 +59,8 @@ El proyecto está configurado como **monorepo** con despliegues independientes e
 > En ambos proyectos se deben cargar las variables de entorno en *Vercel → Settings → Environment Variables* y volver a desplegar. En MongoDB Atlas, permite el acceso desde cualquier IP (`0.0.0.0/0`) en *Network Access*, porque Vercel no tiene IP fija.
 
 ### 🌐 Enlaces de Despliegue
-- **Frontend (Vercel):** [https://techgear-store.vercel.app/](https://techgear-store.vercel.app/) 
-- **Backend / API (Vercel):** [https://techgear-api.vercel.app/](https://techgear-api.vercel.app/) 
+- **Frontend (Vercel):** [https://techgear-store.vercel.app/](https://techgear-store-bay.vercel.app/) 
+- **Backend / API (Vercel):** [https://techgear-api.vercel.app/](https://mi-tienda-tech-omega.vercel.app/) 
 
 ---
 

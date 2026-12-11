@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-4">
+  <!-- Encabezado -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="bg-brand-soft text-brand rounded-4 p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; min-width: 50px">
+        <i class="bi bi-bag-check fs-4"></i>
+      </div>
+      <div>
+        <h2 class="fw-bold text-dark mb-0">Mis pedidos</h2>
+        <p class="text-muted mb-0">Sigue el estado de tus compras y gestiona tu carrito.</p>
+      </div>
+    </div>
+    <div>
+      <a href="{% url 'catalogo' %}" class="btn btn-outline-dark rounded-pill px-4 py-2">
+        <i class="bi bi-arrow-left me-1"></i> Volver al catálogo
+      </a>
+    </div>
+  </div>
+
+  <!-- Listado de compras -->
+  <div class="d-flex flex-column gap-3">
+    {% if pedidos %} {% for pedido in pedidos %}
+    <div class="card shadow-sm border rounded-4 p-4 bg-white">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom pb-3 mb-3">
+        <div>
+          <span class="fw-bold text-dark fs-5">Pedido #{{ pedido.codigo_limpio }}</span>
+          <span class="text-muted small ms-2">
+            <i class="bi bi-calendar3 me-1"></i>{{ pedido.fecha_formateada }}
+          </span>
+          <div class="text-muted small mt-1">
+            <i class="bi bi-person me-1"></i> Comprador:
+            <strong>{{ pedido.cliente_nombre|default:usuario.nombre }}</strong>
+            ({{ pedido.cliente_email|default:usuario.email }})
+          </div>
+        </div>
+        <div>
+          {% if pedido.estado|lower == 'enviado' %}
+          <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold">
+            <i class="bi bi-truck me-1"></i> Enviado
+          </span>
+          {% elif pedido.estado|lower == 'pendiente' %}
+          <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-2 fw-semibold">
+            <i class="bi bi-clock me-1"></i> Pendiente
+          </span>
+          {% elif pedido.estado|lower == 'entregado' %}
+          <span class="badge bg-brand-soft rounded-pill px-3 py-2 fw-semibold">
+            <i class="bi bi-check-circle me-1"></i> Entregado
+          </span>
+          {% else %}
+          <span class="badge bg-secondary-subtle text-dark rounded-pill px-3 py-2 fw-semibold">
+            {{ pedido.estado|default:"Pendiente" }}
+          </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Detalle de productos -->
+      <div class="mb-3">
+        {% for item in pedido.items_limpios %}
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 bg-light p-3 rounded-3 mb-2">
+          <div class="d-flex align-items-center gap-3">
+            <i class="bi bi-box-seam text-brand fs-4"></i>
+            <div>
+              <h6 class="fw-bold text-dark mb-0">{{ item.nombre_mostrar }}</h6>
+              <small class="text-muted">Precio unitario: ${{ item.precio_unitario|floatformat:"0g" }} c/u</small>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            {% if pedido.estado|lower == 'pendiente' %}
+            <div class="btn-group btn-group-sm" role="group">
+              <a href="{% url 'modificar_item_pedido' pedido.id item.producto_id 'restar' %}" class="btn btn-outline-secondary rounded-start-pill" title="Restar unidad">
+                <i class="bi bi-dash"></i>
+              </a>
+              <span class="btn btn-white bg-white border disabled fw-bold text-dark px-3" style="opacity: 1">
+                {{ item.cantidad }}
+              </span>
+              <a href="{% url 'modificar_item_pedido' pedido.id item.producto_id 'sumar' %}" class="btn btn-outline-secondary rounded-end-pill" title="Sumar unidad">
+                <i class="bi bi-plus"></i>
+              </a>
+            </div>
+            <a href="{% url 'modificar_item_pedido' pedido.id item.producto_id 'eliminar' %}" class="btn btn-outline-danger btn-sm rounded-pill px-2" title="Eliminar producto">
+              <i class="bi bi-trash"></i>
+            </a>
+            {% else %}
+            <span class="badge bg-dark rounded-pill px-3 py-2 fs-6">Cant: {{ item.cantidad }}</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+
+        <!-- Dirección y Teléfono -->
+        <div class="border rounded-3 p-2 px-3 text-muted small d-flex align-items-center gap-2 bg-white">
+          <i class="bi bi-geo-alt text-brand fs-5"></i>
+          <span>{{ pedido.direccion_limpia }} | Tel: {{ pedido.telefono_limpio }}</span>
+        </div>
+      </div>
+
+      <!-- Total y Cancelar -->
+      <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-3">
+        <div class="fs-5 fw-bold text-dark">
+          Total <span class="text-brand">${{ pedido.total|default:0|floatformat:"0g" }}</span>
+        </div>
+
+        {% if pedido.estado|lower == 'pendiente' %}
+        <div class="d-flex align-items-center gap-2">
+          <form method="POST" action="{% url 'cancelar_pedido_cliente' pedido.id %}" onsubmit="return confirm('¿Estás seguro de que deseas cancelar y eliminar tu pedido?');" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger rounded-pill px-3 d-flex align-items-center justify-content-center text-nowrap" style="height: 38px" title="Cancelar pedido">
+              <i class="bi bi-trash me-1"></i> Cancelar pedido
+            </button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %} {% else %}
+    <div class="text-center py-5 bg-white rounded-4 border">
+      <i class="bi bi-bag-x fs-1 text-muted d-block mb-2"></i>
+      <h5 class="text-muted fw-bold">Aún no tienes compras registradas</h5>
+      <p class="text-muted small">Explora nuestro catálogo y añade productos a tu pedido.</p>
+      <a href="{% url 'catalogo' %}" class="btn btn-brand rounded-pill px-4 mt-2">Ir al catálogo</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

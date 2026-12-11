@@ -1,0 +1,26 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+.env
+
+# Script de estructura
+structure.sh
+
+# Python
+__pycache__/
+*.py[cod]
+__init__.py
+
+# Django local
+db.sqlite3
+staticfiles/
+
+# Vercel
+.vercel
+
+# Editores / sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

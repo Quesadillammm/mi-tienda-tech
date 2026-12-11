@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}TechGear - Crear cuenta{% endblock %}
+
+{% block extra_head %}
+<style>
+    .auth-card { border-radius: 1.5rem; border: 1px solid #e2e8f0; overflow: hidden; }
+    .auth-banner { background: linear-gradient(135deg, #090d16, #064e3b); color: #fff; }
+    .auth-icon { width: 64px; height: 64px; border-radius: 1rem; display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 10px 20px rgba(16,185,129,0.25); }
+    .auth-card .form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 .2rem rgba(16, 185, 129, .2); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-7 col-lg-5">
+        <div class="card shadow-sm auth-card bg-white">
+            <div class="auth-banner p-4 text-center">
+                <div class="auth-icon mb-3"><i class="bi bi-person-plus" aria-hidden="true"></i></div>
+                <h1 class="h3 fw-bold mb-1">Crear cuenta</h1>
+                <p class="text-white-50 small mb-0">Únete a la comunidad TechGear</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form method="post" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label fw-semibold small">Nombre completo</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-person text-brand" aria-hidden="true"></i></span>
+                            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold small">Correo electrónico</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-envelope text-brand" aria-hidden="true"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="tu@correo.com" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-semibold small">Contraseña</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-lock text-brand" aria-hidden="true"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Crea una contraseña" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-brand w-100 btn-lg rounded-pill">Registrarse <i class="bi bi-check2-circle ms-1"></i></button>
+                </form>
+
+                <hr class="my-4">
+                <p class="text-center small mb-0 text-muted">
+                    ¿Ya tienes cuenta? <a href="{% url 'login' %}" class="text-brand fw-bold text-decoration-none">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

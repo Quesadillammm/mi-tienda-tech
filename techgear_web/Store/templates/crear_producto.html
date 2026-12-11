@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}TechGear - Nuevo Producto{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border rounded-4 bg-white">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-brand-soft text-brand p-3 rounded-4 me-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                            <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h1 class="h4 fw-bold mb-0">Nuevo Producto</h1>
+                            <p class="text-muted small mb-0">Agrega un producto al inventario.</p>
+                        </div>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label small fw-semibold text-muted">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" class="form-control rounded-3" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="categoria" class="form-label small fw-semibold text-muted">Categoría</label>
+                            <input type="text" id="categoria" name="categoria" class="form-control rounded-3" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="precio" class="form-label small fw-semibold text-muted">Precio</label>
+                            <input type="number" step="0.01" id="precio" name="precio" class="form-control rounded-3" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="stock" class="form-label small fw-semibold text-muted">Stock</label>
+                            <input type="number" id="stock" name="stock" class="form-control rounded-3" required>
+                        </div>
+                        <button type="submit" class="btn btn-brand w-100 rounded-pill py-2 fw-bold">Crear Producto</button>
+                        <div class="text-center mt-3">
+                            <a href="{% url 'dashboard' %}" class="text-decoration-none small text-muted">Cancelar y volver</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-4">
+    
+    <!-- Cabecera -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-3 mb-1">
+                <div class="bg-brand-soft text-brand p-3 rounded-4 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="bi bi-receipt fs-4" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <h1 class="h2 fw-bold text-dark mb-0">Pedidos</h1>
+                    <p class="text-muted mb-0">Revisa los envíos y actualiza su estado.</p>
+                </div>
+            </div>
+        </div>
+        <div>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-dark rounded-pill px-4">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Volver al dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Píldoras de filtro -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="?estado=todos" class="btn {% if estado_filtro == 'todos' %}btn-brand{% else %}btn-white bg-white border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Todos <span class="badge {% if estado_filtro == 'todos' %}bg-white text-dark{% else %}bg-light text-dark{% endif %} ms-1">{{ conteo_todos }}</span>
+        </a>
+        <a href="?estado=pendiente" class="btn {% if estado_filtro == 'pendiente' %}btn-brand{% else %}btn-white bg-white border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Pendientes <span class="badge {% if estado_filtro == 'pendiente' %}bg-white text-dark{% else %}bg-light text-dark{% endif %} ms-1">{{ conteo_pendientes }}</span>
+        </a>
+        <a href="?estado=enviado" class="btn {% if estado_filtro == 'enviado' %}btn-brand{% else %}btn-white bg-white border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Enviados <span class="badge {% if estado_filtro == 'enviado' %}bg-white text-dark{% else %}bg-light text-dark{% endif %} ms-1">{{ conteo_enviados }}</span>
+        </a>
+        <a href="?estado=entregado" class="btn {% if estado_filtro == 'entregado' %}btn-brand{% else %}btn-white bg-white border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Entregados <span class="badge {% if estado_filtro == 'entregado' %}bg-white text-dark{% else %}bg-light text-dark{% endif %} ms-1">{{ conteo_entregados }}</span>
+        </a>
+        <a href="?estado=cancelado" class="btn {% if estado_filtro == 'cancelado' %}btn-brand{% else %}btn-white bg-white border text-muted{% endif %} rounded-pill px-3 py-1 btn-sm fw-semibold text-decoration-none">
+            Cancelados <span class="badge {% if estado_filtro == 'cancelado' %}bg-white text-dark{% else %}bg-light text-dark{% endif %} ms-1">{{ conteo_cancelados }}</span>
+        </a>
+    </div>
+
+    <!-- Lista de Pedidos -->
+    <div class="d-flex flex-column gap-3">
+        {% for pedido in pedidos %}
+        <div class="card shadow-sm border rounded-4 p-4 bg-white">
+              
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-dark text-brand rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5" style="width: 45px; height: 45px; min-width: 45px;">
+                        {{ pedido.usuario_nombre|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <h2 class="h6 fw-bold text-dark mb-0">{{ pedido.usuario_nombre }}</h2>
+                        <small class="text-muted">Pedido #{{ pedido.codigo }} • {{ pedido.fecha }}</small>
+                    </div>
+                </div>
+                <div>
+                    {% if pedido.estado == 'enviado' %}
+                        <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold">
+                            <i class="bi bi-truck me-1" aria-hidden="true"></i> Enviado
+                        </span>
+                    {% elif pedido.estado == 'pendiente' %}
+                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-2 fw-semibold">
+                            <i class="bi bi-clock me-1" aria-hidden="true"></i> Pendiente
+                        </span>
+                    {% else %}
+                        <span class="badge bg-brand-soft rounded-pill px-3 py-2 fw-semibold text-capitalize">
+                            {{ pedido.estado }}
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="small text-muted mb-2"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ pedido.cliente_nombre }} · {{ pedido.cliente_email }}</div>
+                {% for item in pedido.items %}
+                <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-box-seam text-brand" aria-hidden="true"></i>
+                        <span class="fw-semibold text-dark">{{ item.nombre }} x {{ item.cantidad }}</span>
+                    </div>
+                    <span class="text-muted small">${{ item.precio_unitario }} c/u</span>
+                </div>
+                {% endfor %}
+
+                <div class="border rounded-3 p-2 px-3 text-muted small d-flex align-items-center gap-2 bg-white">
+                    <i class="bi bi-geo-alt text-brand fs-5" aria-hidden="true"></i>
+                    <span>{{ pedido.direccion }}, Tel. {{ pedido.telefono }}</span>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top mt-3">
+                <div class="fs-5 fw-bold text-dark">
+                    Total <span class="text-brand">${{ pedido.total }}</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <form method="POST" action="{% url 'actualizar_estado_pedido' pedido.id %}" class="d-flex align-items-center gap-2 m-0">
+                        {% csrf_token %}
+                        <select name="estado" class="form-select rounded-pill shadow-none" style="height: 38px; font-size: 0.9rem;" aria-label="Cambiar estado del pedido #{{ pedido.codigo }}">
+                            <option value="pendiente" {% if pedido.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                            <option value="Enviado" {% if pedido.estado == 'enviado' %}selected{% endif %}>Enviado</option>
+                            <option value="entregado" {% if pedido.estado == 'entregado' or pedido.estado == 'completado' %}selected{% endif %}>Entregado</option>
+                            <option value="cancelado" {% if pedido.estado == 'cancelado' %}selected{% endif %}>Cancelado</option>
+                        </select>
+                        <button type="submit" class="btn btn-brand rounded-pill px-3 d-flex align-items-center justify-content-center text-nowrap" style="height: 38px;">
+                            <i class="bi bi-check-lg me-1" aria-hidden="true"></i> Guardar
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{% url 'eliminar_pedido_admin' pedido.id %}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este pedido?');" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger rounded-pill px-3 d-flex align-items-center justify-content-center" style="height: 38px;" title="Eliminar pedido" aria-label="Eliminar pedido #{{ pedido.codigo }}">
+                            <i class="bi bi-trash" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+        <div class="text-center py-5 bg-white rounded-4 border">
+            <i class="bi bi-inbox fs-1 text-muted d-block mb-2" aria-hidden="true"></i>
+            <h2 class="h5 text-muted fw-bold">No hay pedidos registrados</h2>
+            <p class="text-muted small">Los nuevos pedidos de los clientes aparecerán aquí.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}
